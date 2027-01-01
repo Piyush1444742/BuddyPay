@@ -10,6 +10,9 @@ const parentRoutes = require("./modules/parent/parentRoutes");
 const childRoutes = require("./modules/child/childRoutes");
 const otpRoutes = require("./modules/otp/otpRoutes");
 const authRoutes = require("./modules/auth/authRoutes");
+const walletRoutes = require("./modules/wallet/walletRoutes");
+const moneyRequestRoutes = require("./modules/moneyRequest/moneyRequestRoutes");
+const profileRoutes = require("./modules/profile/profileRoutes");
 
 const app = express();
 
@@ -30,6 +33,9 @@ app.use("/api/parent", parentRoutes);
 app.use("/api/child", childRoutes);
 app.use("/api/otp", otpRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/wallet", walletRoutes);
+app.use("/api/money-requests", moneyRequestRoutes);
+app.use("/api/profile", profileRoutes);
 
 // Start server
 const PORT = process.env.PORT || 5000;

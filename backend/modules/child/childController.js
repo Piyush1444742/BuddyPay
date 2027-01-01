@@ -4,6 +4,9 @@ const bcrypt = require("bcrypt");
 
 const { encryptAadhaar } = require("../../utils/encryption");
 
+const { createWallet } = require("../wallet/walletService");
+
+
 const registerChild = async (req, res) => {
 
     let connection;
@@ -141,6 +144,11 @@ const registerChild = async (req, res) => {
         );
 
         const childId = result.insertId;
+
+
+        // Automatically create child wallet
+        await createWallet(connection, childId);
+
 
         // Establish relationship
         await connection.execute(

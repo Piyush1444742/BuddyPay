@@ -4,6 +4,9 @@ const bcrypt = require("bcrypt");
 
 const { encryptAadhaar } = require("../../utils/encryption");
 
+const { createWallet } = require("../wallet/walletService");
+
+
 const registerParent = async (req, res) => {
 
     let connection;
@@ -119,6 +122,9 @@ const registerParent = async (req, res) => {
             ]
         );
 
+        const parentId = result.insertId;
+
+        await createWallet(connection, parentId);
         // Consume verified OTP records
         await connection.execute(
             `UPDATE otp_verifications
