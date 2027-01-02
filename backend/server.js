@@ -13,6 +13,8 @@ const authRoutes = require("./modules/auth/authRoutes");
 const walletRoutes = require("./modules/wallet/walletRoutes");
 const moneyRequestRoutes = require("./modules/moneyRequest/moneyRequestRoutes");
 const profileRoutes = require("./modules/profile/profileRoutes");
+const aiChatbotRoutes = require("./modules/aiChatbot/aiChatbotRoutes");
+const qrPaymentRoutes = require("./modules/qrPayment/qrPaymentRoutes");
 
 const app = express();
 
@@ -36,6 +38,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/wallet", walletRoutes);
 app.use("/api/money-requests", moneyRequestRoutes);
 app.use("/api/profile", profileRoutes);
+app.use("/api/ai-chatbot", aiChatbotRoutes);
+app.use("/api/qr-payment", qrPaymentRoutes);
 
 // Start server
 const PORT = process.env.PORT || 5000;
